@@ -1,0 +1,15 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+  <div style="max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px;">
+    <h2>Confirm Deletion</h2>
+    <p>Are you sure you want to delete the task: <strong>"{{ object.title }}"</strong>?</p>
+    <p>This action cannot be undone.</p>
+    
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" style="background-color: #dc3545; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer;">Confirm Delete</button>
+      <a href="{% url 'project-detail' pk=object.project.pk %}" style="margin-left: 10px; text-decoration: none; color: #007bff;">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

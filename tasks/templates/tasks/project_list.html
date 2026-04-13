@@ -1,0 +1,23 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0;">My Projects</h2>
+    </div>
+
+    {% for project in projects %}
+        <div class="card">
+            <h3 style="margin-top: 0;">
+                <a href="{% url 'project-detail' project.id %}" style="text-decoration: none; color: #333;">
+                    {{ project.title }}
+                </a>
+            </h3>
+            <p>{{ project.description }}</p>
+            <small style="color: #888;">Created on: {{ project.created_at|date:"F j, Y" }}</small>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p style="margin: 0;">You don't have any projects yet.</p>
+        </div>
+    {% endfor %}
+{% endblock %}
